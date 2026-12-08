@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyDo - Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>DailyDo ✿</h1>
+        <p>Your Little Productivity Space</p>
+        <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Good Evening!</h2>
+            <p>Let's make today productive.</p>
+        </section>
+
+        <section class="quote-card">
+            <p class="quote-heading">A LITTLE REMINDER FOR TODAY ✨</p>
+            <h2 id="dailyQuote">Small steps every day lead to big results.</h2>
+            <p id="quoteAuthor">- Daily Reminder</p>
+        </section>
+
+        <div class="dashboard-overview">
+
+            <section class="task-stats">
+                <div>
+                    <h3>Total Tasks</h3>
+                    <p id="totalCount">0</p>
+                </div>
+                <div>
+                    <h3>Completed</h3>
+                    <p id="completedCount">0</p>
+                </div>
+                <div>
+                    <h3>Pending</h3>
+                    <p id="pendingCount">0</p>
+                </div>
+            </section>
+
+            <section class="progress-card">
+                <h3>Daily Progress</h3>
+                <div class="progress-ring" id="progressRing">
+                    <div class="progress-inner">
+                        <h2 id="progressPercent">0%</h2>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <p class="progress-caption">Keep going! ✿</p>
+            </section>
+
+        </div>
+
+        <!-- ADD TASK -->
+        <section class="add-task">
+            <h2>Add a New Task</h2>
+
+            <input type="text" id="taskInput"
+                placeholder="What needs to be done?">
+
+            <div class="task-options">
+                <select id="categoryInput">
+                    <option value="College">College</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                </select>
+
+                <select id="priorityInput">
+                    <option value="High">High Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+            </div>
+
+            <label for="dueDateInput">Due Date</label>
+            <input type="date" id="dueDateInput">
+
+            <label for="notesInput">Task Notes</label>
+            <textarea id="notesInput"
+                placeholder="Add a small description or reminder..."
+                rows="3"></textarea>
+
+            <button id="addTaskBtn">Add Task</button>
+        </section>
+
+        <!-- SEARCH -->
+        <section class="search-section">
+            <input type="text" id="searchInput"
+                placeholder="Search your tasks...">
+        </section>
+
+        <!-- FILTERS -->
+        <section class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="today">Today ☀️</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </section>
+
+        <!-- TASK LIST -->
+        <section class="task-list">
+
+            <div class="task-heading">
+                <h2>Your Tasks</h2>
+                <button id="clearCompletedBtn">Clear Completed</button>
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <p id="emptyMessage">
+                No tasks yet. Add your first task! 🌷
+            </p>
+
+        </section>
+
+        <!-- HABIT TRACKER -->
+        <section class="habit-section" id="habitSection">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">SMALL STEPS, EVERY DAY</p>
+                    <h2>My Daily Habits 🌱</h2>
+                </div>
+                <span class="section-emoji">✿</span>
+            </div>
+
+            <p class="section-description">
+                Build routines gently. Choose the days you want to practise each habit.
+            </p>
+
+            <div class="habit-form">
+
+                <label for="habitNameInput">New habit</label>
+
+                <input type="text" id="habitNameInput"
+                    placeholder="e.g. Read 10 pages">
+
+                <label>Repeat on</label>
+
+                <div class="weekday-picker" id="habitDayPicker">
+
+                    <label><input type="checkbox" value="1" checked><span>Mon</span></label>
+                    <label><input type="checkbox" value="2" checked><span>Tue</span></label>
+                    <label><input type="checkbox" value="3" checked><span>Wed</span></label>
+                    <label><input type="checkbox" value="4" checked><span>Thu</span></label>
+                    <label><input type="checkbox" value="5" checked><span>Fri</span></label>
+                    <label><input type="checkbox" value="6"><span>Sat</span></label>
+                    <label><input type="checkbox" value="0"><span>Sun</span></label>
+
+                </div>
+
+                <button id="addHabitBtn" type="button">
+                    ＋ Add Habit
+                </button>
+
+            </div>
+
+            <div class="habit-today-heading">
+                <h3>Today's check-in</h3>
+                <span id="habitDateLabel"></span>
+            </div>
+
+            <div id="habitList" class="habit-list"></div>
+
+            <p id="emptyHabitMessage" class="empty-habit-message">
+                No habits yet. Add one small routine to get started 🌷
+            </p>
+
+        </section>
+
+        <!-- PRODUCTIVITY STREAK AND WEEKLY SUMMARY -->
+        <section class="insights-grid">
+
+            <div class="streak-card">
+
+                <p class="section-kicker">KEEP YOUR MOMENTUM</p>
+
+                <h2>Productivity Streak 🔥</h2>
+
+                <div class="streak-number">
+                    <span id="currentStreak">0</span>
+                    <small>days</small>
+                </div>
+
+                <p id="streakMessage">
+                    Complete a task or habit today to start your streak.
+                </p>
+
+                <div class="best-streak">
+                    🏆 Best streak:
+                    <strong id="bestStreak">0 days</strong>
+                </div>
+
+            </div>
+
+            <div class="weekly-card">
+
+                <p class="section-kicker">A LITTLE LOOK BACK</p>
+
+                <h2>Weekly Summary 📊</h2>
+
+                <p class="week-range" id="weekRange"></p>
+
+                <div class="weekly-stats">
+
+                    <div>
+                        <span id="weeklyTasks">0</span>
+                        <small>Tasks completed</small>
+                    </div>
+
+                    <div>
+                        <span id="weeklyHabits">0</span>
+                        <small>Habit check-ins</small>
+                    </div>
+
+                </div>
+
+                <div class="weekly-progress-label">
+                    <span>Weekly habit consistency</span>
+                    <strong id="weeklyPercent">0%</strong>
+                </div>
+
+                <div class="weekly-progress-track">
+                    <div id="weeklyProgressBar"></div>
+                </div>
+
+                <p class="weekly-note" id="weeklyNote">
+                    Your weekly progress will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- EDIT TASK POPUP -->
+    <div class="edit-modal" id="editModal">
+
+        <div class="edit-modal-content">
+
+            <h2>Edit Your Task ✿</h2>
+            <p>Make changes to your task below.</p>
+
+            <label for="editTaskName">Task Name</label>
+            <input type="text" id="editTaskName"
+                placeholder="Enter task name">
+
+            <label for="editCategory">Category</label>
+            <select id="editCategory">
+                <option value="College">College</option>
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+            </select>
+
+            <label for="editPriority">Priority</label>
+            <select id="editPriority">
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
+
+            <label for="editDueDate">Due Date</label>
+            <input type="date" id="editDueDate">
+
+            <label for="editNotes">Task Notes</label>
+            <textarea id="editNotes"
+                placeholder="Update your notes..."
+                rows="3"></textarea>
+
+            <div class="edit-modal-buttons">
+                <button id="saveEditBtn">Save Changes</button>
+                <button id="cancelEditBtn">Cancel</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EDIT HABIT POPUP -->
+    <div class="edit-modal" id="habitEditModal">
+
+        <div class="edit-modal-content">
+
+            <h2>Edit Your Habit 🌱</h2>
+
+            <label for="editHabitName">Habit name</label>
+            <input type="text" id="editHabitName"
+                placeholder="Enter habit name">
+
+            <label>Repeat on</label>
+
+            <div class="weekday-picker" id="editHabitDayPicker">
+
+                <label><input type="checkbox" value="1"><span>Mon</span></label>
+                <label><input type="checkbox" value="2"><span>Tue</span></label>
+                <label><input type="checkbox" value="3"><span>Wed</span></label>
+                <label><input type="checkbox" value="4"><span>Thu</span></label>
+                <label><input type="checkbox" value="5"><span>Fri</span></label>
+                <label><input type="checkbox" value="6"><span>Sat</span></label>
+                <label><input type="checkbox" value="0"><span>Sun</span></label>
+
+            </div>
+
+            <div class="edit-modal-buttons">
+                <button id="saveHabitEditBtn">Save Changes</button>
+                <button id="cancelHabitEditBtn">Cancel</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
